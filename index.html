@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Misi 7 Jurus BK Hebat</title>
+<meta name="claude:search" content="Game edukasi simulasi Bimbingan dan Konseling untuk siswa kelas X SMK. Siswa menyelesaikan tujuh level: potensi diri, emosi, resiliensi, konsistensi, kolaborasi, menata dan menjaga situasi. Ada XP, lencana, sertifikat, dan rekap untuk guru BK. Mirip game petualangan belajar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceeff;--ink:#1d1b3a;--card:#fff;--line:#d9dcf5;--b:#2f55d4;--p:#7b3fe4;--o:#ff8a1f;--ok:#12975f;--soft:#f5f3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14132b;--ink:#f1f0ff;--card:#221f45;--line:#3a3670;--soft:#2b2757;--b:#7c9bff;--p:#b48cff}}
+:root[data-theme="dark"]{--bg:#14132b;--ink:#f1f0ff;--card:#221f45;--line:#3a3670;--soft:#2b2757;--b:#7c9bff;--p:#b48cff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.15;margin:.2em 0}
+#app{max-width:760px;margin:0 auto;padding:14px;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
+.hero{background:linear-gradient(135deg,var(--b),var(--p));color:#fff;border-radius:26px;padding:22px;text-align:center}
+.hero h1{font-size:clamp(28px,7vw,44px);font-weight:800}.hero p{margin:.3em 0}
+.tag{background:var(--o);color:#fff;border-radius:99px;padding:3px 14px;display:inline-block;font-weight:700}
+button{font:700 16px Nunito,sans-serif;border:0;border-radius:14px;padding:12px 18px;background:var(--o);color:#fff;cursor:pointer;margin:4px 0}
+button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:var(--b)}button.gh{background:var(--soft);color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+input,textarea,select{width:100%;font:500 16px Nunito,sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:4px 0 10px}
+label{font-weight:700;display:block}
+.stud{width:150px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+.bar{flex:1;min-width:140px;height:16px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--p));width:0;transition:width .8s}
+.lv{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:14px}
+.lv.cur{border-color:var(--o);box-shadow:0 0 0 3px #ff8a1f44}.lv.dn{border-color:var(--ok)}.lv .ic{font-size:30px}
+.chips,.pool{display:flex;flex-wrap:wrap;gap:8px}.chip,.it{background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;display:inline-block;user-select:none}
+.chip.on,.it.sel{background:var(--p);color:#fff;border-color:var(--p)}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.bk{min-height:90px;border:2px dashed var(--b);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--soft)}.bk .it{background:var(--card)}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--line)}.opt.soft{opacity:.55}
+.fb{background:var(--soft);border-left:6px solid var(--o);border-radius:10px;padding:10px;margin:8px 0}
+.bwrap{height:230px;display:grid;place-items:center}
+.bc{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--o),var(--p));color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;padding:10px;transition:transform 4s ease-in-out}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days button{flex:1;min-width:70px}.days button.on{background:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cert{text-align:center;border:6px double var(--o);background:var(--card);border-radius:18px;padding:22px}
+.badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:34px}.badges span.lock{filter:grayscale(1);opacity:.3}
+.pop{position:fixed;inset:0;display:grid;place-items:center;background:#1d1b3acc;z-index:20;color:#fff;text-align:center}
+.pop div{animation:z .6s}@keyframes z{from{transform:scale(.3);opacity:0}}
+.pt{position:fixed;top:-30px;font-size:26px;animation:fall 2s linear forwards;z-index:21}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.rp h3{color:var(--p);margin-top:1em}.rp small{display:block;margin:2px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{body{background:#fff;color:#000}button,.noprint{display:none!important}.card{break-inside:avoid}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={nama:'',kelas:'',absen:'',done:[],xp:0,l:0,s:0,data:{},refl:{},t0:0,end:0};
+let cur={ok:false,val:''};
+const BD=['🔍','🧘','🌉','📅','🤝','🧩','🛡️'];
+const J=['Kenali Potensi Diri','Kelola Emosi','Tumbuhkan Resiliensi','Jaga Konsistensi','Kolaborasi','Menata Situasi','Menjaga Situasi'];
+const LV=[
+{n:J[0],tema:'Siapa Aku dan Apa Keunggulanku?',out:'Kartu Identitas Potensi Diri',steps:[
+ {t:'choose',title:'Ruang Eksplorasi Diri',intro:'Kamu masuk ke ruang dengan 7 tantangan. Pilih 1–3 aktivitas yang paling ingin kamu coba.',o:['🎨 Menggambar','🎤 Berbicara di depan','🔧 Memperbaiki sesuatu','👥 Memimpin kelompok','🧮 Menghitung','🔭 Mengamati','🤝 Membantu orang lain'],max:3},
+ {t:'form',title:'Susun Kartu Kekuatan Diri',intro:'Isi kartumu dengan jujur. Tidak ada jawaban salah!',f:[['Kelebihan 1','Contoh: teliti saat praktik'],['Kelebihan 2','Contoh: mudah bergaul'],['Kelebihan 3','Contoh: tidak mudah menyerah'],['Kemampuan yang ingin dikembangkan 1','Contoh: berani presentasi'],['Kemampuan yang ingin dikembangkan 2','Contoh: manajemen waktu'],['Satu potensi yang mulai kulatih','Pilih satu, tulis rencana singkatnya']]}]},
+{n:J[1],tema:'Aku yang Mengendalikan Emosiku!',out:'Kartu Strategi Pengelolaan Emosi',steps:[
+ {t:'slider',title:'Baca Emosimu',intro:'Pilih situasi, tentukan emosinya, lalu geser indikator seberapa kuat perasaannya.',s:['Diejek teman','Nilai praktik jelek','Ditegur guru','Tugas menumpuk','Tidak diajak kelompok'],e:['😡 Marah','😢 Sedih','😳 Malu','😰 Cemas','😞 Kecewa']},
+ {t:'breath',title:'Mini Game Napas',intro:'Ikuti lingkaran: membesar = tarik napas, mengecil = hembuskan. Selesaikan 3 siklus.'},
+ {t:'seq',title:'Susun Latihan STOP',intro:'Ketuk langkah STOP sesuai urutan yang benar.',i:['S – Stop: berhenti sejenak','T – Take a Breath: ambil napas perlahan','O – Observe: amati perasaan dan pikiran','P – Proceed: pilih tindakan yang tepat'],h:'Mulai dari berhenti dulu, baru bernapas, mengamati, lalu bertindak.'},
+ {t:'form',title:'Responsku Saat Kesal',intro:'Temanmu mengejekmu di depan kelas. Ketik apa yang akan kamu lakukan memakai langkah STOP.',f:[['Yang akan kulakukan dan kukatakan','Tulis dengan kalimatmu sendiri',15],['Cara menenangkan diri favoritku','Contoh: napas dalam, minum air',5]]}]},
+{n:J[2],tema:'Gagal Bukan Berarti Berhenti!',out:'Peta Strategi Bangkit dari Kegagalan',steps:[
+ {t:'sim',title:'Tiga Situasi Sulit',intro:'Pilih respons yang membuatmu bisa bangkit. Pilihan lain tidak dihukum, cukup coba lagi.',r:[
+  {q:'Nilai ujian praktikmu 55. Temanmu bilang “Kamu memang nggak bakat.”',o:[['“Benar juga, aku memang nggak bisa.”',0,'Pikiran ini terasa menyakitkan, tapi satu nilai bukan vonis bakatmu. Coba lagi.'],['“Nilai ini menunjukkan bagian mana yang harus kuperbaiki.”',1,'Tepat! Kegagalan adalah informasi, bukan akhir.'],['Pura-pura tidak peduli.',0,'Menahan perasaan bikin makin berat. Akui kecewamu dulu, lalu cari pelajarannya.']]},
+  {q:'Guru praktik mengkritik hasil kerjamu di depan kelas.',o:[['Membantah dengan marah.',0,'Wajar kesal, tapi membantah menutup peluang belajar. Coba lagi.'],['Mencatat masukan, lalu bertanya cara memperbaikinya setelah pelajaran.',1,'Keren! Kritik bisa jadi jalan pintas untuk berkembang.'],['Diam dan menyerah.',0,'Menyerah tidak memperbaiki apa pun. Ada langkah yang lebih menguatkan.']]},
+  {q:'Materi mata pelajaran produktif terasa sulit dipahami.',o:[['Bertanya ke guru atau teman, lalu latihan sedikit-sedikit.',1,'Mantap! Minta bantuan adalah tanda kuat, bukan lemah.'],['Menunggu paham sendiri.',0,'Menunggu jarang membantu. Coba cari bantuan aktif.'],['Berpikir “aku memang bodoh”.',0,'Itu pikiran yang tidak adil untukmu. Kamu hanya belum paham.']]}]},
+ {t:'form',title:'Bedah Masalahku',intro:'Pilih satu kegagalan nyata atau yang mungkin terjadi.',f:[['Masalahnya apa?','Tulis singkat'],['Yang bisa kuperbaiki','Hal yang ada di tanganku'],['Langkah 1 mencoba lagi','Kecil dan jelas'],['Langkah 2','...'],['Langkah 3','...']]},
+ {t:'seq',title:'Jembatan Kebangkitan',intro:'Susun papan jembatan dengan mengetuk langkah pemecahan masalah dalam urutan yang tepat.',i:['Akui kegagalan tanpa menyalahkan diri','Cari tahu penyebabnya','Minta masukan guru atau teman','Susun langkah perbaikan kecil','Coba lagi dan evaluasi'],h:'Mulai dari menerima kenyataan, lalu cari penyebab, minta masukan, rencanakan, dan coba lagi.'}]},
+{n:J[3],tema:'Sedikit demi Sedikit, Menjadi Hebat!',out:'Kalender Konsistensi Diri',steps:[
+ {t:'bucket',title:'Jadwal Harian Seimbang',intro:'Seret (atau ketuk lalu ketuk kotak) tiap kegiatan ke waktu yang menurutmu pas.',free:1,b:['Pagi','Siang','Sore','Malam'],i:[['🏫 Sekolah',-1],['🔧 Praktik',-1],['📝 Tugas',-1],['😴 Istirahat',-1],['🧑‍🤝‍🧑 Organisasi',-1],['📚 Belajar mandiri',-1]]},
+ {t:'bucket',title:'Susun Prioritas',intro:'Tentukan mana yang dikerjakan sekarang, dijadwalkan, dibalas singkat, atau dikurangi.',b:['Kerjakan sekarang','Jadwalkan','Singkat saja','Kurangi'],i:[['Laporan praktik dikumpulkan besok',0],['Belajar untuk ujian bulan depan',1],['Teman bertanya soal tugas lewat chat',2],['Scroll video tanpa tujuan',3],['Merapikan alat praktik akhir pekan',1],['Notifikasi game',3]]},
+ {t:'tracker',title:'Komitmen 7 Hari',intro:'Tulis satu kebiasaan positif, lalu simulasikan 7 hari dengan mengetuk tiap hari yang berhasil.'}]},
+{n:J[4],tema:'Bersama Kita Bisa!',out:'Kesepakatan Kerja Sama Tim',steps:[
+ {t:'bucket',title:'Bagi Peran Tim',intro:'Proyek kelompok: pasangkan anggota dengan peran yang cocok dan adil.',free:1,b:['Ketua','Sekretaris','Pencari data','Desainer'],i:[['Rani: rajin, pendiam',-1],['Dito: humoris, sering telat',-1],['Sinta: perfeksionis',-1],['Bayu: suka memimpin, kadang mendominasi',-1]]},
+ {t:'sim',title:'Masalah di Kelompok',intro:'Pilih cara menyampaikan pendapat yang asertif: jelas, sopan, dan mencari solusi.',r:[
+  {q:'Dito belum mengerjakan bagiannya dan deadline makin dekat.',o:[['“Kamu malas banget sih!”',0,'Menyalahkan membuat orang defensif. Fokus pada tindakan dan solusi.'],['“Dito, bagianmu belum selesai dan aku khawatir kita telat. Kapan kamu bisa menyelesaikannya?”',1,'Asertif! Jelas, sopan, dan mencari solusi.'],['Mengerjakan semuanya sendiri tanpa bicara.',0,'Masalahnya tidak selesai dan kamu bisa kelelahan. Coba bicara.']]},
+  {q:'Rani dan Sinta beda ide desain.',o:[['Ikut yang suaranya paling keras.',0,'Suara keras belum tentu ide terbaik.'],['Dengarkan keduanya, cari titik temu, voting bila perlu.',1,'Tepat! Menghargai pendapat memperkuat tim.'],['Ketua memutuskan sendiri.',0,'Keputusan sepihak bisa melukai kerja sama.']]},
+  {q:'Pembagian tugas terasa tidak adil.',o:[['Mengeluh ke kelompok lain.',0,'Belum menyelesaikan masalah di tim sendiri.'],['Mengusulkan tabel tugas dan menyepakatinya bersama.',1,'Bagus! Solusi konkret yang adil.'],['Menurut saja sambil kesal.',0,'Kekesalan yang dipendam merusak hubungan.']]}]},
+ {t:'form',title:'Percakapan dan Kesepakatan',intro:'Ketik kalimat asertifmu untuk teman yang tidak menjalankan tugas, lalu tulis aturan timmu.',f:[['Kalimat asertifku','“Aku merasa… karena… Bisakah kita…?”',20],['Aturan tim 1','...'],['Aturan tim 2','...'],['Aturan tim 3','...']]}]},
+{n:J[5],tema:'Aku Bisa Mengatur Lingkunganku!',out:'Peta Lingkungan dan Strategi Penataan Situasi',steps:[
+ {t:'bucket',title:'Tata Ruang Belajar',intro:'Meja belajarmu berantakan. Pilah mana yang harus disingkirkan dan mana yang diletakkan dekat meja.',b:['Singkirkan / rapikan','Letakkan dekat meja'],i:[['📚 Buku berserakan',0],['📱 Ponsel dengan notifikasi aktif',0],['💡 Lampu belajar terang',1],['🧰 Alat praktik tercecer',0],['🎯 Poster target belajar',1],['🗓️ Jadwal tertempel',1]]},
+ {t:'bucket',title:'Kendali Situasi',intro:'Kelompokkan: bisa kukendalikan, bisa kupengaruhi, atau tidak bisa kukendalikan.',b:['Bisa kukendalikan','Bisa kupengaruhi','Tidak bisa kukendalikan'],i:[['Kerapian mejaku',0],['Jam aku mulai mengerjakan tugas',0],['Cara aku menanggapi ejekan',0],['Suasana kelas yang ramai',1],['Teman nongkrongku',1],['Jadwal pelajaran dari sekolah',2],['Cuaca hari ini',2]]},
+ {t:'form',title:'Solusi Lingkungan Kondusif',intro:'Banyak tugas datang bersamaan. Atur strategimu!',f:[['Penataan 1 untuk ruang belajarku','...'],['Penataan 2','...'],['Cara mengatur waktu dan prioritas saat tugas menumpuk','Tulis urutan dan alasanmu',15]]}]},
+{n:J[6],tema:'Tetap Positif, Tetap Terkendali!',out:'Deklarasi Komitmen BK Hebat',steps:[
+ {t:'sim',title:'Pilih Respons Sehat',intro:'Kehidupan sekolah penuh godaan. Pilih respons yang sehat dan bertanggung jawab.',r:[
+  {q:'Temanmu mengajak membolos pelajaran terakhir.',o:[['Ikut saja supaya tidak dibilang kuper.',0,'Diterima teman penting, tapi tidak harus dengan merugikan dirimu.'],['“Makasih ajakannya, aku masuk kelas dulu ya.”',1,'Menolak dengan sopan itu keren.'],['Pura-pura sakit.',0,'Berbohong menambah masalah baru.']]},
+  {q:'Temanmu menekanmu memberi contekan PR.',o:[['Memberi supaya tetap berteman.',0,'Persahabatan sejati tidak butuh kecurangan.'],['Menolak sopan dan menawarkan belajar bareng.',1,'Menolak sambil tetap membantu!'],['Mengejek balik.',0,'Ejekan memperburuk hubungan.']]},
+  {q:'Grup WhatsApp kelas memanas dan ada yang menyindirmu.',o:[['Membalas saat marah.',0,'Pesan saat marah sering disesali.'],['Tarik napas, tunda membalas, lalu klarifikasi dengan sopan.',1,'Pakai jurus STOP-mu!'],['Keluar grup diam-diam.',0,'Menghindar tidak menyelesaikan salah paham.']]},
+  {q:'Tugas menunggu, tapi ponsel menggoda.',o:[['Nanti saja, besok juga bisa.',0,'Menunda bikin tugas makin berat.'],['Matikan notifikasi, kerjakan 15 menit dulu.',1,'Mulai kecil adalah kunci konsisten.'],['Scroll sebentar saja.',0,'“Sebentar” sering jadi berjam-jam.']]}]},
+ {t:'form',title:'Rencana Antisipasi dan Komitmen',intro:'Siapkan dirimu untuk saat masalah datang lagi.',f:[['Jika aku kembali menghadapi masalah, aku akan…','Jika ____, maka aku ____',15],['Komitmen 1','...'],['Komitmen 2','...'],['Komitmen 3','...']]},
+ {t:'bucket',title:'Misi Siswa Hebat',intro:'Tantangan akhir: cocokkan tiap tindakan dengan jurus yang dipakai.',b:J,i:[['Aku sadar jago merancang desain',0],['Dikritik guru, aku tarik napas dulu',1],['Nilai jelek, aku susun langkah baru',2],['Tiap hari belajar 15 menit',3],['Menyampaikan pendapat tanpa menyalahkan',4],['Merapikan meja dan mematikan notifikasi',5],['Menolak ajakan membolos',6]]}]},
+{n:'Misi Final',tema:'Jadilah Versi Terbaik Dirimu!',steps:[
+ {t:'form',title:'Rencana Pengembangan Diri',intro:'Satukan semua jurus menjadi rencanamu.',f:[['Potensi yang ingin kukembangkan','...',10],['Cara mengelola emosiku','...',10],['Strategi menghadapi kegagalan','...',10],['Kebiasaan positif yang kubangun','...',10],['Cara aku berkolaborasi','...',10],['Cara aku menata lingkunganku','...',10],['Cara menjaga perubahan positif','...',10]]}]}];
+
+const T={
+choose(st,el){let sel=[];el.innerHTML=st.o.map((x,i)=>`<button class="chip" data-i="${i}">${x}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const x=st.o[b.dataset.i],j=sel.indexOf(x);if(j>=0)sel.splice(j,1);else if(sel.length<st.max)sel.push(x);
+ el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',sel.includes(st.o[c.dataset.i])));setOk(sel.length>0,'Ingin mencoba: '+sel.join(', '))}},
+form(st,el){el.innerHTML=st.f.map((f,i)=>`<label>${f[0]}<textarea rows="2" data-i="${i}" placeholder="${f[1]}"></textarea></label>`).join('');
+ el.oninput=()=>{const v=[...el.querySelectorAll('textarea')].map(x=>x.value.trim());setOk(v.every((x,i)=>x.length>=(st.f[i][2]||3)),st.f.map((f,i)=>f[0]+': '+v[i]).join(' | '))}},
+slider(st,el){let em='',mv=0;el.innerHTML=`<label>Situasi<select id="sit">${st.s.map(x=>`<option>${x}</option>`).join('')}</select></label><label>Emosi yang kurasakan</label><div class="chips">${st.e.map(x=>`<button class="chip">${x}</button>`).join('')}</div><label style="margin-top:12px">Seberapa kuat? <b id="rv">50</b>/100</label><input type="range" id="rg" min="0" max="100" value="50"><div class="fb" id="rm">Geser indikatornya.</div>`;
+ const up=()=>{const v=+$('#rg').value;$('#rv').textContent=v;$('#rm').textContent=v>70?'Kuat sekali. Saatnya berhenti sejenak dan napas (STOP)!':v>30?'Sedang. Kamu masih bisa memilih tindakanmu.':'Ringan. Kenali dan tetap tenang.';setOk(em&&mv,`${$('#sit').value}, merasa ${em} (${v}/100)`)};
+ el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');em=b.textContent;up()};$('#rg').oninput=()=>{mv=1;up()};$('#sit').onchange=up},
+breath(st,el){el.innerHTML=`<div class="bwrap"><div class="bc" id="bc">Siap?</div></div><button id="bg">Mulai bernapas</button><p id="bp"></p>`;const bc=$('#bc');
+ $('#bg').onclick=function(){this.disabled=true;let n=0;const run=()=>{if(n>=3){bc.textContent='Hebat! 🎉';bc.style.transform='scale(1)';$('#bp').textContent='Tubuhmu lebih tenang, kan?';return setOk(true,'Latihan napas 3 siklus selesai')}
+ n++;$('#bp').textContent='Siklus '+n+'/3';bc.textContent='Tarik napas…';bc.style.transform='scale(1.6)';setTimeout(()=>{bc.textContent='Tahan…';setTimeout(()=>{bc.textContent='Hembuskan…';bc.style.transform='scale(.8)';setTimeout(run,4000)},1200)},4000)};run()}},
+bucket(st,el){const pl={};let sel=null,chk=0;
+ const draw=()=>{const all=st.i.every((_,i)=>pl[i]!=null);const mk=i=>chk&&!st.free?(pl[i]===st.i[i][1]?' ✅':' ↻'):'';
+  const chip=i=>`<span class="it${sel===i?' sel':''}" draggable="true" data-i="${i}">${st.i[i][0]}${mk(i)}</span>`;
+  el.innerHTML=`<div class="pool">${st.i.map((_,i)=>pl[i]==null?chip(i):'').join('')}</div><div class="bks">${st.b.map((b,j)=>`<div class="bk" data-j="${j}"><b>${b}</b>${st.i.map((_,i)=>pl[i]===j?chip(i):'').join('')}</div>`).join('')}</div><button class="gh" id="ck">Periksa</button><div class="fb" id="fb">${all?'Semua sudah ditempatkan. Tekan Periksa atau Lanjut.':'Ketuk item, lalu ketuk kotak tujuan. Ketuk item di kotak untuk mengembalikan.'}</div>`;
+  const ok=st.i.filter((x,i)=>pl[i]===x[1]).length;
+  $('#ck').onclick=()=>{chk=1;draw();$('#fb').textContent=st.free?'Bagus! Pastikan ada waktu istirahat dan bebanmu terbagi adil. Kamu boleh menata ulang.':ok===st.i.length?'Sempurna! Semua tepat 🎉':`${ok} dari ${st.i.length} tepat. Item bertanda ↻ boleh dipindah, atau lanjut dan jadikan bahan belajar.`};
+  setOk(all,st.b.map((b,j)=>b+': '+(st.i.filter((_,i)=>pl[i]===j).map(x=>x[0]).join(', ')||'-')).join(' | '))};
+ el.onclick=e=>{const it=e.target.closest('.it'),bk=e.target.closest('.bk');if(it){const i=+it.dataset.i;if(pl[i]!=null){delete pl[i];chk=0}else sel=sel===i?null:i;draw()}else if(bk&&sel!=null){pl[sel]=+bk.dataset.j;sel=null;chk=0;draw()}};
+ el.ondragstart=e=>{const it=e.target.closest('.it');if(it){e.dataTransfer.setData('text/plain',it.dataset.i)}};el.ondragover=e=>e.preventDefault();
+ el.ondrop=e=>{e.preventDefault();const bk=e.target.closest('.bk');if(bk){pl[+e.dataTransfer.getData('text/plain')]=+bk.dataset.j;sel=null;chk=0;draw()}};draw()},
+seq(st,el){let n=0;const idx=st.i.map((_,i)=>i).sort(()=>Math.random()-.5);
+ const draw=()=>{el.innerHTML=`<b>Urutan kamu:</b><ol>${st.i.slice(0,n).map(x=>`<li>✅ ${x}</li>`).join('')||'<li>(kosong)</li>'}</ol><div id="sp">${idx.filter(i=>i>=n).map(i=>`<button class="opt" data-i="${i}">${st.i[i]}</button>`).join('')}</div><div class="fb" id="fb">${n===st.i.length?'Berhasil! Urutanmu sudah benar 🎉':'Ketuk langkah yang datang berikutnya.'}</div>`;setOk(n===st.i.length,st.i.join(' → '))};
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;if(+b.dataset.i===n){n++;draw()}else{b.classList.add('shake');$('#fb').textContent='Belum pas, tidak apa-apa. Petunjuk: '+st.h}};draw()},
+sim(st,el){let r=0,ch=[];const show=()=>{const q=st.r[r];el.innerHTML=`<small>Situasi ${r+1}/${st.r.length}</small><p><b>${q.q}</b></p>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}<div id="fb"></div>`};
+ el.onclick=e=>{if(e.target.id==='nx2'){r++;return show()}const b=e.target.closest('.opt');if(!b||b.disabled)return;const o=st.r[r].o[b.dataset.i];
+  if(!o[1]){b.classList.add('soft');$('#fb').innerHTML=`<div class="fb">${o[2]}</div>`;return}
+  el.querySelectorAll('.opt').forEach(x=>x.disabled=true);ch.push(o[0]);const last=r===st.r.length-1;$('#fb').innerHTML=`<div class="fb">✅ ${o[2]}</div>`+(last?'':'<button id="nx2" class="sec">Situasi berikutnya</button>');if(last)setOk(true,ch.join(' | '))};show()},
+tracker(st,el){let d=[];el.innerHTML=`<label>Kebiasaan positif yang kulatih<input id="hb" placeholder="Contoh: membaca modul 15 menit"></label><div class="days">${[1,2,3,4,5,6,7].map(i=>`<button class="gh" data-i="${i}">Hari ${i}</button>`).join('')}</div><p>Progres: <b id="pg">0</b>/7</p><div class="bar"><i id="tb"></i></div>`;
+ const up=()=>{$('#pg').textContent=d.length;$('#tb').style.width=d.length/7*100+'%';setOk($('#hb').value.trim().length>=3&&d.length===7,`Kebiasaan: ${$('#hb').value.trim()} (7/7 hari)`)};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,j=d.indexOf(i);j>=0?d.splice(j,1):d.push(i);b.classList.toggle('on');up()};$('#hb').oninput=up}};
+
+function setOk(v,val){cur.ok=!!v;cur.val=val;const b=$('#nx');if(b)b.disabled=!v}
+function go(h){app.style.animation='none';app.offsetHeight;app.style.animation='';app.innerHTML=h;window.scrollTo(0,0)}
+function pct(){return Math.round((S.done.length+(S.end?0:0))/7*100)}
+function top(){return `<div class="top"><span>⭐ ${S.xp} XP</span><div class="bar"><i style="width:${S.end?100:pct()}%"></i></div><span>${S.end?100:pct()}%</span></div>`}
+function intro(){go(`<div class="hero"><svg class="stud" viewBox="0 0 120 150" role="img" aria-label="Siswa SMK"><circle cx="60" cy="34" r="24" fill="#ffd2a8"/><path d="M36 30c0-20 48-20 48 0-10-8-38-8-48 0z" fill="#2a2150"/><circle cx="51" cy="36" r="3" fill="#2a2150"/><circle cx="69" cy="36" r="3" fill="#2a2150"/><path d="M52 45q8 7 16 0" stroke="#2a2150" stroke-width="3" fill="none"/><rect x="30" y="60" width="60" height="50" rx="14" fill="#fff"/><path d="M52 60l8 14 8-14z" fill="#2f55d4"/><rect x="38" y="108" width="20" height="36" rx="6" fill="#6b6f8e"/><rect x="62" y="108" width="20" height="36" rx="6" fill="#6b6f8e"/><rect x="82" y="68" width="22" height="34" rx="6" fill="#ff8a1f"/></svg><span class="tag">Petualangan BK Kelas X SMK</span><h1>🎮 Misi 7 Jurus BK Hebat</h1><p>Upgrade Dirimu, Taklukkan Tantangan!</p><p><i>Kenali Dirimu, Kendalikan Emosimu, Bangkitkan Potensimu!</i></p></div>
+<div class="card"><h3>Petunjuk bermain</h3><p>Selesaikan 7 level berurutan. Setiap level punya cerita, aktivitas langkah demi langkah, dan refleksi. Kamu dapat XP, bintang, dan lencana. Tidak ada hukuman: kalau belum pas, coba lagi. Jawabanmu tersimpan selama game berlangsung.</p></div>
+<div class="card"><h3>Siapa pemain hari ini?</h3><label>Nama lengkap<input id="nm" autocomplete="name"></label><label>Kelas<input id="kl" placeholder="Contoh: X TKJ 1"></label><label>Nomor absen<input id="ab" inputmode="numeric"></label><button id="go" disabled>🚀 MULAI PETUALANGAN</button></div>`);
+ const chk=()=>$('#go').disabled=!($('#nm').value.trim()&&$('#kl').value.trim()&&$('#ab').value.trim());['nm','kl','ab'].forEach(i=>$('#'+i).oninput=chk);
+ $('#go').onclick=()=>{S.nama=$('#nm').value.trim();S.kelas=$('#kl').value.trim();S.absen=$('#ab').value.trim();S.t0=Date.now();map()}}
+function badges(){return `<div class="badges">${BD.map((b,i)=>`<span class="${S.done.includes(i)?'':'lock'}" title="${J[i]}">${b}</span>`).join('')}</div>`}
+function map(){const n=S.done.length;go(`${top()}<div class="card"><h2>Halo, ${esc(S.nama.split(' ')[0])}! 👋</h2><p>${n?'Lanjutkan petualanganmu, kamu hebat!':'Selamat datang di SMK Petualang. Buka jurus pertamamu!'}</p>${badges()}</div>`+
+ LV.slice(0,7).map((l,i)=>{const st=S.done.includes(i)?'dn':i===n?'cur':'';return `<button class="lv ${st}" data-i="${i}" ${i>n?'disabled':''}><span class="ic">${i>n?'🔒':S.done.includes(i)?'⭐':BD[i]}</span><span><b>Jurus ${i+1}: ${l.n}</b><br><small>${l.tema}</small></span></button>`}).join('')+
+ (n===7?`<button class="lv cur" data-i="7"><span class="ic">🏆</span><span><b>Misi Final</b><br><small>Jadilah Versi Terbaik Dirimu!</small></span></button>`:'')+(n?`<button class="gh" id="rpt">📋 Lihat rekap untuk Guru BK</button>`:''));
+ document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{S.l=+b.dataset.i;S.s=0;S.l<7?story():step()});if($('#rpt'))$('#rpt').onclick=report}
+function story(){const L=LV[S.l];const st=['Kamu berjalan ke sekolah dengan semangat, tapi hari ini ada tantangan baru.','Hari ini kamu merasa sulit mengendalikan emosi. Ada kejadian yang menyulut perasaanmu.','Hasil ujian praktikmu belum sesuai harapan. Apa yang akan kamu lakukan?','Jadwal sekolah, tugas, praktik, dan organisasi bertumpuk. Bagaimana menjaganya konsisten?','Kelompokmu mendapat proyek. Anggotanya punya karakter berbeda-beda.','Kelas dan mejamu berantakan, jadwal bertabrakan. Saatnya menata situasi.','Perubahan datang cepat. Ajakan membolos dan godaan menunda mulai muncul.'][S.l];
+ go(`${top()}<div class="hero"><span class="tag">Jurus ${S.l+1}</span><h1>${BD[S.l]} ${L.n}</h1><p>“${L.tema}”</p></div><div class="card"><h3>Ceritanya…</h3><p>${st}</p><p>Hasil akhir level: <b>${L.out}</b></p><button id="b">Mulai tantangan</button> <button class="gh" id="bk">Kembali</button></div>`);$('#b').onclick=step;$('#bk').onclick=map}
+function step(){const L=LV[S.l],st=L.steps[S.s];cur={ok:false,val:''};
+ go(`${top()}<div class="card"><small>${L.n} · Langkah ${S.s+1} dari ${L.steps.length}</small><h2>${st.title}</h2><p>${st.intro}</p><div id="act"></div><div class="nav"><button class="gh" id="rt">↺ Ulangi aktivitas</button><button id="nx" disabled>Lanjut</button></div></div>`);
+ T[st.t](st,$('#act'));$('#rt').onclick=step;
+ $('#nx').onclick=()=>{S.data[S.l+'-'+S.s]={t:st.title,v:cur.val};S.xp+=20;if(S.s<L.steps.length-1){S.s++;step()}else if(S.l===7){S.end=Date.now();S.xp+=100;boom('🏆','Misi Final selesai!');setTimeout(cert,1800)}else refl()}}
+function refl(){const Q=['Apa pengalaman yang kamu dapatkan dari misi ini?','Apa hal baru yang kamu sadari tentang dirimu?','Bagaimana kamu akan menerapkannya di sekolah atau kehidupan sehari-hari?'];
+ go(`${top()}<div class="card"><h2>📝 Refleksi: ${LV[S.l].n}</h2>${Q.map((q,i)=>`<label>${i+1}. ${q}<textarea rows="3" class="rf" placeholder="Tulis dengan jujur…"></textarea></label>`).join('')}<button id="fin" disabled>Selesaikan level ✨</button></div>`);
+ const c=()=>$('#fin').disabled=![...document.querySelectorAll('.rf')].every(x=>x.value.trim().length>=10);document.querySelectorAll('.rf').forEach(x=>x.oninput=c);
+ $('#fin').onclick=()=>{S.refl[S.l]=[...document.querySelectorAll('.rf')].map(x=>x.value.trim());if(!S.done.includes(S.l)){S.done.push(S.l);S.xp+=50}boom(BD[S.l],`Lencana “${LV[S.l].n}” diraih! ⭐ +50 XP`);setTimeout(map,1800)}}
+function boom(i,t){const p=document.createElement('div');p.className='pop';p.innerHTML=`<div><div style="font-size:90px">${i}</div><h2>${t}</h2></div>`;document.body.appendChild(p);
+ for(let k=0;k<22;k++){const e=document.createElement('span');e.className='pt';e.textContent=['🎉','⭐','✨','🎊'][k%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}setTimeout(()=>p.remove(),1800)}
+const tgl=()=>new Date(S.end||Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+function cert(){go(`<div class="cert"><div style="font-size:60px">🏆</div><h1>SERTIFIKAT PETUALANG 7 JURUS BK HEBAT</h1><p>Diberikan kepada</p><h2 style="color:var(--p)">${esc(S.nama)}</h2><p>Kelas ${esc(S.kelas)} · No. absen ${esc(S.absen)}</p><p>telah menyelesaikan seluruh misi dan berhak menyandang gelar <b>“BK HEBAT”</b></p>${badges()}<p>Selesai pada ${tgl()} · Total ${S.xp} XP</p></div><div class="noprint"><button id="r">📋 Rekap Guru BK</button> <button class="gh" id="m">Kembali ke peta</button></div>`);$('#r').onclick=report;$('#m').onclick=map}
+function report(){const mins=Math.max(1,Math.round(((S.end||Date.now())-S.t0)/60000));
+ const lines=[`REKAP MISI 7 JURUS BK HEBAT`,`Nama: ${S.nama} | Kelas: ${S.kelas} | Absen: ${S.absen}`,`Level selesai: ${S.done.length}/7 | XP: ${S.xp} | Lencana: ${S.done.length} | Waktu: ${mins} menit | Tanggal: ${tgl()}`];
+ let h=`<div class="card rp"><h2>📋 Rekap untuk Guru BK</h2><p><b>${esc(S.nama)}</b> · Kelas ${esc(S.kelas)} · Absen ${esc(S.absen)}</p><p>Level selesai: <b>${S.done.length}/7</b> · XP: <b>${S.xp}</b> · Lencana: <b>${S.done.length}</b> · Waktu: <b>${mins} menit</b> · ${S.end?'Misi Final selesai':'Misi Final belum'}</p>${badges()}`;
+ LV.forEach((L,i)=>{const ks=Object.keys(S.data).filter(k=>k.startsWith(i+'-'));if(!ks.length)return;lines.push('',`== ${i<7?'Jurus '+(i+1)+': ':''}${L.n} (${S.done.includes(i)||i===7&&S.end?'Selesai':'Belum selesai'})`);
+  h+=`<h3>${i<7?'Jurus '+(i+1)+': ':''}${L.n} ${S.done.includes(i)?'✅':''}</h3>`;ks.forEach(k=>{const d=S.data[k];lines.push('- '+d.t+': '+d.v);h+=`<small><b>${esc(d.t)}:</b> ${esc(d.v)}</small>`});
+  if(S.refl[i]){h+=`<small><b>Refleksi:</b> ${S.refl[i].map(esc).join(' / ')}</small>`;lines.push('Refleksi: '+S.refl[i].join(' / '))}});
+ h+=`<textarea id="tx" rows="5" readonly class="noprint">${esc(lines.join('\n'))}</textarea><div class="noprint"><button id="cp">📄 Salin teks rekap</button> <button class="gh" id="bk">Kembali</button><p><small>Untuk PDF: gunakan menu Export → PDF pada halaman artifact ini.</small></p></div></div>`;
+ go(h);$('#bk').onclick=S.end?cert:map;$('#cp').onclick=async()=>{const t=$('#tx');try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='✅ Tersalin'}catch(e){t.select();$('#cp').textContent='Teks terpilih, salin manual'}}}
+intro();
+</script></body></html>
